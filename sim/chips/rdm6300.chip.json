@@ -1,0 +1,5 @@
+{
+  "name": "RFID RDM6300 125kHz",
+  "author": "Studio Wiring E-LOTO",
+  "pins": ["TX", "RX", "GND", "VCC", "CARD1", "CARD2", "CARD3", "CARD4"]
+}

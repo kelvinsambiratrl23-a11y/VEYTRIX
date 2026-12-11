@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Generator katalog komponen dari @wokwi/elements (MIT).
+     Dijalankan headless oleh tools/gen-parts.sh; hasil ditulis ke <pre id="out"> sebagai JSON. -->
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0;background:#fff">
+<script src="/node_modules/@wokwi/elements/dist/wokwi-elements.bundle.js"></script>
+<script>
+// tag -> [nama, kategori, keterangan singkat]
+const META = {
+  'wokwi-arduino-uno': ['Arduino Uno', 'Board', 'Board ATmega328P (gambar & pin; CPU tidak diemulasi di Lab ESP32)'],
+  'wokwi-arduino-mega': ['Arduino Mega', 'Board', 'Board ATmega2560 (gambar & pin)'],
+  'wokwi-arduino-nano': ['Arduino Nano', 'Board', 'Board ATmega328P ringkas (gambar & pin)'],
+  'wokwi-esp32-devkit-v1': ['ESP32 DevKit V1', 'Board', 'Board ESP32 30 pin'],
+  'wokwi-franzininho': ['Franzininho', 'Board', 'Board ATtiny85 (gambar & pin)'],
+  'wokwi-nano-rp2040-connect': ['Nano RP2040 Connect', 'Board', 'Board RP2040 (gambar & pin)'],
+  'wokwi-led': ['LED', 'Output', 'LED 5 mm, menyala saat anoda HIGH'],
+  'wokwi-rgb-led': ['LED RGB', 'Output', 'LED RGB common cathode'],
+  'wokwi-led-bar-graph': ['LED Bar Graph', 'Output', '10 segmen LED'],
+  'wokwi-led-ring': ['LED Ring (NeoPixel)', 'Output', 'Cincin LED WS2812'],
+  'wokwi-neopixel': ['NeoPixel', 'Output', 'LED WS2812 tunggal'],
+  'wokwi-neopixel-matrix': ['NeoPixel Matrix', 'Output', 'Matriks LED WS2812'],
+  'wokwi-7segment': ['7 Segment', 'Output', 'Peraga 7 segmen'],
+  'wokwi-buzzer': ['Buzzer', 'Output', 'Buzzer piezo'],
+  'wokwi-lcd1602': ['LCD 16x2', 'Display', 'LCD karakter HD44780'],
+  'wokwi-lcd2004': ['LCD 20x4', 'Display', 'LCD karakter HD44780'],
+  'wokwi-ssd1306': ['OLED SSD1306', 'Display', 'OLED 128x64 I2C'],
+  'wokwi-ili9341': ['TFT ILI9341', 'Display', 'TFT 240x320 SPI'],
+  'wokwi-pushbutton': ['Push Button', 'Input', 'Tombol tekan 12 mm'],
+  'wokwi-pushbutton-6mm': ['Push Button 6 mm', 'Input', 'Tombol tekan 6 mm'],
+  'wokwi-slide-switch': ['Slide Switch', 'Input', 'Saklar geser SPDT'],
+  'wokwi-dip-switch-8': ['DIP Switch 8', 'Input', '8 saklar DIP'],
+  'wokwi-tilt-switch': ['Tilt Switch', 'Input', 'Saklar kemiringan'],
+  'wokwi-potentiometer': ['Potensiometer', 'Input', 'Potensiometer putar 10 kΩ'],
+  'wokwi-slide-potentiometer': ['Potensiometer Geser', 'Input', 'Potensiometer geser'],
+  'wokwi-analog-joystick': ['Joystick Analog', 'Input', 'Joystick 2 sumbu + tombol'],
+  'wokwi-ky-040': ['Rotary Encoder KY-040', 'Input', 'Encoder putar + tombol'],
+  'wokwi-membrane-keypad': ['Keypad Membran 4x4', 'Input', 'Keypad matriks 4x4'],
+  'wokwi-rotary-dialer': ['Rotary Dialer', 'Input', 'Pemutar nomor telepon'],
+  'wokwi-ir-remote': ['IR Remote', 'Input', 'Remote inframerah'],
+  'wokwi-dht22': ['DHT22', 'Sensor', 'Sensor suhu & kelembapan'],
+  'wokwi-hc-sr04': ['HC-SR04', 'Sensor', 'Sensor jarak ultrasonik'],
+  'wokwi-pir-motion-sensor': ['Sensor Gerak PIR', 'Sensor', 'Sensor gerak inframerah pasif'],
+  'wokwi-photoresistor-sensor': ['Sensor Cahaya (LDR)', 'Sensor', 'Modul fotoresistor AO/DO'],
+  'wokwi-ntc-temperature-sensor': ['Sensor Suhu NTC', 'Sensor', 'Modul termistor NTC'],
+  'wokwi-gas-sensor': ['Sensor Gas (MQ)', 'Sensor', 'Modul sensor gas AO/DO'],
+  'wokwi-flame-sensor': ['Sensor Api', 'Sensor', 'Modul sensor api AO/DO'],
+  'wokwi-big-sound-sensor': ['Sensor Suara Besar', 'Sensor', 'Modul mikrofon AO/DO'],
+  'wokwi-small-sound-sensor': ['Sensor Suara Kecil', 'Sensor', 'Modul mikrofon AO/DO'],
+  'wokwi-heart-beat-sensor': ['Sensor Detak Jantung', 'Sensor', 'Sensor pulsa analog'],
+  'wokwi-mpu6050': ['MPU6050', 'Sensor', 'Akselerometer + giroskop I2C'],
+  'wokwi-hx711': ['HX711 + Load Cell', 'Sensor', 'ADC timbangan 24-bit'],
+  'wokwi-ir-receiver': ['IR Receiver', 'Sensor', 'Penerima inframerah 38 kHz'],
+  'wokwi-ds1307': ['RTC DS1307', 'Modul', 'Jam waktu nyata I2C'],
+  'wokwi-microsd-card': ['Modul microSD', 'Modul', 'Slot kartu microSD SPI'],
+  'wokwi-ks2e-m-dc5': ['Relay KS2E 5V', 'Aktuator', 'Relay DPDT 5 V'],
+  'wokwi-servo': ['Servo', 'Aktuator', 'Servo mikro SG90'],
+  'wokwi-stepper-motor': ['Motor Stepper', 'Aktuator', 'Motor stepper bipolar NEMA17'],
+  'wokwi-biaxial-stepper': ['Stepper Biaksial', 'Aktuator', 'Dua motor stepper koaksial'],
+  'wokwi-resistor': ['Resistor', 'Pasif', 'Resistor (nilai dapat diubah)'],
+};
+
+function sheetText(root) {
+  let css = '';
+  for (const sheet of root.adoptedStyleSheets || []) for (const rule of sheet.cssRules) css += rule.cssText + '\n';
+  root.querySelectorAll('style').forEach((s) => { css += s.textContent + '\n'; });
+  return css;
+}
+
+// Varian: elemen sama dengan atribut berbeda (nilai resistor, LCD mode I2C)
+const VARIANTS = [
+  ...['220', '330', '470', '1000', '2200', '4700', '10000', '22000', '47000', '100000', '1000000'].map((v) => {
+    const n = Number(v), label = n >= 1e6 ? n / 1e6 + ' MΩ' : n >= 1000 ? String(n / 1000).replace('.', ',') + ' kΩ' : n + ' Ω';
+    return { variant: 'resistor-' + v, tag: 'wokwi-resistor', name: 'Resistor ' + label, category: 'Pasif', description: 'Resistor 1/4 W ' + label, attrs: { value: v } };
+  }),
+  { variant: 'lcd1602-i2c', tag: 'wokwi-lcd1602', name: 'LCD 16x2 (I2C)', category: 'Display', description: 'LCD karakter + backpack PCF8574 (0x27)', attrs: { pins: 'i2c' } },
+  { variant: 'lcd2004-i2c', tag: 'wokwi-lcd2004', name: 'LCD 20x4 (I2C)', category: 'Display', description: 'LCD karakter + backpack PCF8574 (0x27)', attrs: { pins: 'i2c' } },
+];
+
+async function snapshot(tag, variant) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries((variant && variant.attrs) || {})) el.setAttribute(k, v);
+  el.style.display = 'inline-block';
+  document.body.appendChild(el);
+  await el.updateComplete;
+  await new Promise((r) => setTimeout(r, 30));
+  // Beberapa elemen (mis. buzzer) punya >1 SVG: ambil yang terbesar, pin dikoreksi ke bingkai SVG itu.
+  const host = el.getBoundingClientRect();
+  let svg = null, area = -1;
+  el.shadowRoot.querySelectorAll('svg').forEach((s) => {
+    const r = s.getBoundingClientRect();
+    if (s.parentElement && s.parentElement.closest && s.parentElement.closest('svg')) return;
+    if (r.width * r.height > area) { area = r.width * r.height; svg = s; }
+  });
+  const rect = (svg || el).getBoundingClientRect();
+  const dx = rect.left - host.left, dy = rect.top - host.top;
+  let markup = '';
+  if (svg) {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', rect.width);
+    clone.setAttribute('height', rect.height);
+    const css = sheetText(el.shadowRoot).replace(/:host\b[^{]*\{[^}]*\}/g, '');
+    if (css.trim()) {
+      const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      style.textContent = css;
+      clone.insertBefore(style, clone.firstChild);
+    }
+    markup = new XMLSerializer().serializeToString(clone);
+  }
+  const pins = (el.pinInfo || []).map((p) => ({ name: p.name, x: +(p.x - dx).toFixed(2), y: +(p.y - dy).toFixed(2),
+    signals: (p.signals || []).map((s) => s.type + (s.signal ? ':' + s.signal : '') + (s.bus ? ':' + s.bus : '')) }));
+  el.remove();
+  const [name, category, description] = variant ? [variant.name, variant.category, variant.description] : (META[tag] || [tag.replace('wokwi-', ''), 'Lainnya', '']);
+  return { tag, name, category, description, variant: variant ? variant.variant : undefined, attrs: variant ? variant.attrs : undefined, w: +rect.width.toFixed(2), h: +rect.height.toFixed(2), pins, svg: markup };
+}
+
+window.onerror = (m) => { document.title = 'ERR ' + m; };
+(async () => {
+  const out = [];
+  for (const tag of Object.keys(META)) {
+    if (!customElements.get(tag)) { out.push({ tag, error: 'tidak ada di bundle' }); continue; }
+    try { out.push(await snapshot(tag)); } catch (e) { out.push({ tag, error: String(e) }); }
+  }
+  for (const v of VARIANTS) {
+    try { out.push(await snapshot(v.tag, v)); } catch (e) { out.push({ tag: v.tag, variant: v.variant, error: String(e) }); }
+  }
+  const pre = document.createElement('pre'); pre.id = 'out';
+  pre.textContent = JSON.stringify(out);
+  document.body.replaceChildren(pre);
+})();
+</script>
+</body></html>

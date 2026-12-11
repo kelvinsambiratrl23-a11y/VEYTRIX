@@ -1,0 +1,6 @@
+{
+  "name": "TFT 3.5\" ILI9488 480x320 (SPI)",
+  "author": "Studio Wiring E-LOTO",
+  "pins": ["VCC", "GND", "CS", "RESET", "DC", "SDI", "SCK", "LED", "SDO", "T_CLK", "T_CS", "T_DIN", "T_DO", "T_IRQ"],
+  "display": { "width": 480, "height": 320 }
+}

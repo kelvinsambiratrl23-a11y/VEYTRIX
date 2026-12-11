@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Pratinjau katalog komponen (dev): semua gambar + titik pin merah. -->
+<html><head><meta charset="utf-8"><style>
+body{background:#111;color:#ddd;font:10px Arial;margin:0;width:1800px}
+.c{display:inline-block;margin:5px;vertical-align:top;max-width:360px}
+.b{position:relative;background:#2a2a2a}
+.p{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;background:#f00;border-radius:2px}
+h2{margin:8px;font-size:13px;color:#fff}
+</style></head><body><div id="o"></div>
+<script src="/parts/catalog.js"></script>
+<script>
+LabParts.ready.then((list) => {
+  const filter = new URLSearchParams(location.search).get('src');
+  const items = list.filter((p) => !filter || p.source === filter);
+  let html = `<h2>${items.length} komponen (${list.length} total)</h2>`;
+  for (const p of items) {
+    const k = Math.min(1, 340 / p.w);
+    html += `<div class="c"><div class="b" style="width:${p.w*k}px;height:${p.h*k}px"><img src="${LabParts.toDataUrl(p.svg)}" style="width:${p.w*k}px;height:${p.h*k}px">` +
+      p.pins.slice(0, 400).map((q) => `<div class="p" style="left:${q.x*k}px;top:${q.y*k}px"></div>`).join('') + `</div>${p.id}</div>`;
+  }
+  document.getElementById('o').innerHTML = html;
+  document.title = 'done';
+});
+</script></body></html>

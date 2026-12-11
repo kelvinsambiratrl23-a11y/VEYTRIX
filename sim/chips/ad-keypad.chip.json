@@ -1,0 +1,5 @@
+{
+  "name": "AD Keyboard 5 Tombol",
+  "author": "Studio Wiring E-LOTO",
+  "pins": ["OUT", "VCC", "GND", "SW1", "SW2", "SW3", "SW4", "SW5"]
+}

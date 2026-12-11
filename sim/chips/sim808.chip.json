@@ -1,0 +1,8 @@
+{
+  "name": "SIM808 GPS (AT)",
+  "author": "Studio Wiring E-LOTO",
+  "pins": ["VCC", "TX", "GND", "RX"],
+  "controls": [
+    { "id": "gpsFix", "label": "Sinyal GPS (0 = hilang, 1 = ada)", "type": "range", "min": 0, "max": 1, "step": 1 }
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>E-LOTO Lab · ESP32 Emulator</title>
+  <meta name="description" content="Editor kode, rangkaian, dan emulator ESP32 lokal untuk E-LOTO.">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="E-LOTO Lab"><span class="brand-mark">E</span><span>E-LOTO <b>Lab</b><small>Editor ESP32</small></span></a>
+    <div class="project-title"><span><span id="projectTitle">Interlock keselamatan</span><small id="projectSubtitle">ESP32 · RFID · GPS · TFT</small></span></div>
+    <div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">Menghubungkan…</span><span class="local-pill">LOKAL</span></div>
+  </header>
+  <nav class="toolbar" aria-label="Kontrol emulator">
+    <div class="run-controls">
+      <button id="compileBtn" class="button primary" title="Compile kode (Ctrl+Enter)"><span class="icon">✓</span> Compile <kbd>⌘/Ctrl ↵</kbd></button>
+      <button id="runBtn" class="button run" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7L6 17z"/></svg> Jalankan</button>
+      <button id="stopBtn" class="button quiet" disabled><span class="stop-icon"></span> Stop</button>
+      <button id="resetBtn" class="icon-button" title="Mulai ulang ESP32" aria-label="Mulai ulang ESP32" disabled>↻</button>
+      <span class="separator"></span>
+      <button id="saveBtn" class="button quiet" title="Simpan draf (Ctrl+S)">Simpan</button>
+      <button id="downloadBtn" class="button quiet">Unduh .ino</button>
+      <button id="openBtn" class="button quiet">Buka .ino</button><input id="openInput" type="file" accept=".ino,.cpp,.txt" hidden>
+    </div>
+    <div class="engine"><span class="chip-icon">▣</span><span>ESP32 DevKit-C V4</span><span class="engine-badge">QEMU</span></div>
+  </nav>
+  <main class="workspace">
+    <section class="code-section" aria-label="Editor kode">
+      <div class="section-bar"><span class="section-title">WORKSPACE</span><span id="draftStatus" class="muted">esp.ino final</span></div>
+      <div class="editor-body">
+        <aside class="files"><div class="files-title">EXPLORER</div><div id="fileList"></div><div class="file-note"><span>◈</span><b id="fileNoteTitle">Firmware E-LOTO</b><p id="fileNoteText">Draf tersimpan di workspace Lab. Kode final sumber tetap tersedia.</p></div></aside>
+        <div class="editor-column"><div class="file-tabs"><span class="file-dot"></span><span id="activeFilename">esp.ino</span><span id="fileReadonly"></span><select id="editorFontSize" aria-label="Ukuran huruf editor" title="Ukuran huruf editor"><option value="12">12 px</option><option value="14" selected>14 px</option><option value="16">16 px</option><option value="18">18 px</option></select></div><div id="editor"><textarea id="fallbackEditor" spellcheck="false" aria-label="Kode ESP32"></textarea></div><div class="editor-footer"><span id="cursorPosition">Ln 1, Col 1</span><span>UTF-8 <i>·</i> Arduino C++</span></div></div>
+      </div>
+    </section>
+    <div id="workspaceDivider" class="panel-divider" role="separator" tabindex="0" aria-label="Atur lebar editor dan simulator" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="52" title="Geser untuk mengatur lebar panel"></div>
+    <section id="simulationSection" class="simulation-section" aria-label="Rangkaian dan layar">
+      <div class="section-bar simulation-bar">
+        <div class="view-tabs" role="tablist"><button class="view-tab active" data-view="circuit" role="tab" aria-selected="true">Rangkaian</button><button class="view-tab" data-view="tft" role="tab" aria-selected="false">Layar TFT</button></div>
+        <div class="zoom-controls">
+          <button id="addPartBtn" class="button panel-button add-part" title="Tambah komponen ke rangkaian (A)" disabled><span aria-hidden="true">+</span> Komponen</button>
+          <button id="zoomOut" class="icon-button" title="Perkecil rangkaian" aria-label="Perkecil rangkaian">−</button><button id="zoomIn" class="icon-button" title="Perbesar rangkaian" aria-label="Perbesar rangkaian">+</button>
+          <button id="fitView" class="button panel-button" title="Atur tampilan agar pas layar">Pas layar</button>
+          <button id="downloadCircuit" class="button panel-button" popovertarget="circuitExportMenu" title="Unduh rangkaian sebagai PNG HD atau JSON" disabled>Unduh rangkaian</button>
+          <button id="legendBtn" class="button panel-button" title="Lembar peta rangkaian: tiap komponen bernomor + legenda (tab baru, bisa cetak/PNG)" disabled>Legenda</button>
+          <button id="expandSimulation" class="button panel-button" aria-controls="simulationSection" aria-pressed="false" title="Perbesar area simulator"><span id="expandLabel">Perbesar</span></button>
+          <button id="fullscreenBtn" class="button panel-button" title="Layar penuh" aria-label="Layar penuh" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M3 13v4h4M17 13v4h-4"/></svg><span id="fullscreenLabel">Layar penuh</span></button>
+        </div>
+      </div>
+      <div class="project-select"><label for="projectSelect">RANGKAIAN</label><select id="projectSelect" aria-label="Pilih rangkaian"></select><span class="chevron">⌄</span><button id="newProjectBtn" class="network-button" title="Buat proyek baru: rangkaian dan kode ESP32 sendiri">+ Proyek baru</button><button id="networkBtn" class="network-button" aria-pressed="false" aria-describedby="networkHint" title="Aktifkan mode online dengan server tiruan. Mengganti mode memulai ulang ESP32." disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7a12 12 0 0 1 16 0M5 10a8 8 0 0 1 10 0M8 13a3 3 0 0 1 4 0"/><circle cx="10" cy="16" r="1"/></svg><span id="networkLabel">WiFi: Offline</span></button></div>
+      <div class="simulation-stage">
+        <iframe id="circuitFrame" title="Rangkaian E-LOTO interaktif"></iframe>
+        <div id="tftView" tabindex="0" aria-label="Layar TFT. Tombol panah dan Enter untuk keypad." hidden><div class="screen-frame"><div class="screen-label"><span>ILI9488</span><span>480 × 320 · SPI</span><button id="captureTft" class="screen-capture" title="Unduh tampilan TFT sebagai PNG" aria-label="Unduh gambar TFT" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h4l1-2h4l1 2h4v11H3z"/><circle cx="10" cy="10" r="3"/></svg></button></div><div class="screen-content"><img id="tftImage" alt="Tampilan TFT dari firmware ESP32 virtual" hidden><div id="screenEmpty"><span class="screen-empty-icon">▤</span><strong>Layar belum menyala</strong><p>Compile sketch, lalu jalankan ESP32.</p></div></div><span class="screen-brand">E-LOTO · SAFETY INTERLOCK</span></div></div>
+        <div id="simulationBadge" class="simulation-badge"><span class="dot"></span><span>ESP32 berhenti</span></div>
+      </div>
+      <section class="peripherals" aria-label="Input perangkat">
+        <div class="peripheral-heading"><span class="section-title">PERANGKAT VIRTUAL</span><span id="relayStatus" class="relay-status">Relay OFF</span></div>
+        <p id="networkHint" class="network-hint">Online memakai server tiruan lokal. Ganti mode memulai ulang ESP32 dan sesi alat.</p>
+        <div class="device-row"><div class="keypad" role="group" tabindex="0" aria-label="Keypad AD. Gunakan tombol panah dan Enter." title="Klik atau fokuskan keypad, lalu gunakan tombol panah dan Enter"><button data-key="ATAS" class="key-up" aria-label="Atas">ATAS</button><button data-key="KIRI" class="key-left" aria-label="Kiri">KIRI</button><button data-key="OK" class="key-ok">OK</button><button data-key="KANAN" class="key-right" aria-label="Kanan">KANAN</button><button data-key="BAWAH" class="key-down" aria-label="Bawah">BAWAH</button></div><div class="sensor-controls"><label for="batterySlider">Baterai <output id="batteryValue">11,10 V</output></label><input id="batterySlider" type="range" min="8" max="13" step="0.05" value="11.1"><div class="toggles"><label class="toggle"><input id="chargerToggle" type="checkbox"><span>Charger</span></label><label class="toggle"><input id="gpsToggle" type="checkbox" checked><span>Sinyal GPS</span></label></div></div></div>
+        <div class="rfid-row"><label for="cardSelect">RFID</label><select id="cardSelect" aria-label="Kartu RFID"></select><button id="tapBtn" class="button tap" disabled>Tap kartu</button></div>
+      </section>
+    </section>
+  </main>
+  <div id="bottomDock" class="dock">
+  <section class="console" aria-label="Keluaran emulator">
+    <div class="console-bar"><div class="console-tabs"><button class="console-tab" data-console="compile">Output compile</button><button class="console-tab active" data-console="serial">Serial Monitor</button></div><div class="console-tools"><span id="consoleCount">115200 baud</span><button id="downloadLog" class="console-download" title="Unduh log tab yang aktif">Unduh log</button><button id="clearConsole" class="icon-button" aria-label="Bersihkan keluaran" title="Bersihkan keluaran">⌫</button><button id="collapseConsole" class="icon-button" aria-label="Lipat keluaran" title="Lipat keluaran">⌄</button></div></div>
+    <pre id="serialConsole" class="console-content"><span class="console-welcome">E-LOTO Lab siap. Compile firmware untuk memulai emulasi ESP32.</span></pre>
+    <pre id="compileConsole" class="console-content" hidden></pre>
+    <form id="serialForm" class="serial-input"><span>›</span><input id="serialText" aria-label="Kirim teks ke Serial ESP32" placeholder="Kirim teks ke ESP32…" autocomplete="off"><button type="submit">Kirim</button></form>
+  </section>
+  </div>
+  <footer class="statusbar"><div><span id="stateDot" class="dot"></span><span id="stateText">Menyiapkan workspace</span></div><div><span id="firmwareStatus">Belum di-compile</span><span class="status-divider">│</span><span>ESP32 Xtensa LX6 · Dual core</span></div></footer>
+  <dialog id="partPicker" class="lab-dialog part-picker" aria-labelledby="partPickerTitle">
+    <div class="dialog-head"><div><h2 id="partPickerTitle">Tambah komponen</h2><p id="partPickerCount">Memuat katalog…</p></div><button type="button" class="icon-button" data-close aria-label="Tutup">×</button></div>
+    <div class="picker-tools"><input id="partSearch" type="search" placeholder="Cari: LED, servo, sensor, 74HC595…" autocomplete="off" aria-label="Cari komponen"><div id="partCategories" class="picker-chips" aria-label="Kategori komponen"></div></div>
+    <div id="partGrid" class="picker-grid"></div>
+    <p class="picker-note"><span class="sim-pill">HIDUP</span> berfungsi saat simulasi berjalan <span class="sim-pill off">TAMPILAN</span> gambar &amp; pin saja, perilaku menyusul</p>
+  </dialog>
+  <dialog id="newProjectDialog" class="lab-dialog new-project" aria-labelledby="newProjectTitle">
+    <form id="newProjectForm">
+      <div class="dialog-head"><div><h2 id="newProjectTitle">Proyek baru</h2><p>Rangkaian dan kode ESP32 tersendiri. Proyek E-LOTO tidak berubah.</p></div><button type="button" class="icon-button" data-close aria-label="Tutup">×</button></div>
+      <label class="field">Nama proyek<input id="newProjectName" maxlength="60" required placeholder="mis. Lampu lalu lintas" autocomplete="off"></label>
+      <fieldset class="field"><legend>Mulai dari</legend>
+        <label class="choice"><input type="radio" name="template" value="kosong" checked><span><b>Kosong</b><small>Board ESP32 + kode awal berkedip LED GPIO2</small></span></label>
+        <label class="choice"><input type="radio" name="template" value="salin"><span><b>Salin rangkaian yang dibuka</b><small id="copyHint">Komponen dan kabel ikut disalin</small></span></label>
+      </fieldset>
+      <label class="field" id="newProjectBoardField">Board<select id="newProjectBoard"><option value="esp32-devkit-v1">ESP32 DevKit V1 (38 pin)</option><option value="khurslab">KhursLabs + ESP32 (foto E-LOTO)</option><option value="none">Tanpa board</option></select></label>
+      <p id="newProjectError" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button quiet" data-close>Batal</button><button id="newProjectSubmit" class="button primary" type="submit">Buat proyek</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="circuitExportMenu" popover="auto" aria-label="Unduh rangkaian">
+    <button data-circuit-export="png"><strong>PNG HD dengan latar</strong><span>Seluruh rangkaian, kabel, dan label</span></button>
+    <button data-circuit-export="transparent"><strong>PNG HD transparan</strong><span>Tanpa latar, untuk laporan atau slide</span></button>
+    <button data-circuit-export="json"><strong>Proyek JSON</strong><span>Simpan komponen dan sambungan kabel</span></button>
+  </div>
+  <script src="/monaco/vs/loader.js"></script><script src="/parts/catalog.js"></script><script src="/parts/legend.js"></script><script src="/app.js"></script>
+</body>
+</html>

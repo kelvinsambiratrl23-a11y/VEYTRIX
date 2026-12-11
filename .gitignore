@@ -1,0 +1,28 @@
+# Rahasia & konfigurasi lokal
+.env*
+.claude/settings.local.json
+
+# Data proyek pengguna (dibuat saat alat dipakai)
+proyek/
+eloto-proyek.json
+emulator/workspace/
+
+# Hasil build, runtime unduhan, dependensi
+emulator/build/
+emulator/runtime/
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+
+# Cadangan, log, file kunci
+*.tar.gz
+*.bak
+*.log
+*.log.prev
+.~lock.*
+
+# Biner uji chip
+sim/chips/test/*.o
+sim/chips/test/t_*
+sim/chips/test/*.ppm
